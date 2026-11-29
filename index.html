@@ -98,7 +98,17 @@ td.n{white-space:normal}
 .dk .es .l1{display:flex;justify-content:space-between}.dk .es b{color:#fff;font-weight:500;font-size:13px}
 .dk .es .bar{height:5px;margin:5px 0 4px}
 .lista a.dk{background:var(--panel);border-radius:12px;padding:14px 14px 15px;margin-top:10px;border-top:0}.lista a.dk:first-child{margin-top:0}
-/* v3.0 beta: obras (v3.1: filtros y orden) */
+/* v3.0 beta: obras (v3.1: filtros y orden; v3.2: obras en este disco) */
+.oDk{padding:4px 14px!important}.oR{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:#fff}.oR:first-child{border-top:0}
+.oR .th{width:52px;height:52px;border-radius:8px;background:var(--panel2) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font:800 20px 'Outfit';color:var(--dim)}
+.oR .tx{min-width:0}.oR b{display:block;font:600 15px 'Outfit';white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oR small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.oR em{display:block;font:500 10.5px 'IBM Plex Mono',monospace;font-style:normal;color:#F2C230;margin-top:3px}
+.oR .tag{font:500 9.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);background:#F2C230;border-radius:3px;padding:2px 6px}
+#oMas{all:unset;cursor:pointer;display:block;width:100%;text-align:center;padding:11px 0;border-top:1px solid var(--line);font:600 14px 'Outfit';color:var(--ink2)}
+h2 .cn{font:500 12px 'IBM Plex Mono',monospace;color:var(--muted);margin-left:6px}
+.oG{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line);font:600 15px 'Outfit';color:#fff}.oG:first-child{border-top:0}
+.oG span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oG span::before{content:'▸';display:inline-block;width:16px;color:var(--muted);transition:transform .15s}.oG.on span::before{transform:rotate(90deg)}
+.oG i{font:500 12px 'IBM Plex Mono',monospace;font-style:normal;color:var(--muted)}.oGL .oR{padding-left:16px}.oGL .oR:first-child{border-top:1px solid var(--line)}
 .modo a.mO{font:600 14px 'Outfit';padding:7px 16px;border-radius:17px;color:var(--muted);text-decoration:none}
 .obF{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .oS{display:flex;flex-direction:column;min-width:0;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:6px 10px 7px;position:relative}
@@ -177,13 +187,13 @@ function disco(o,c,an){
     '<div class="ds">'+(o.n?'<div><small>Archivos</small><b>'+o.n.toLocaleString('es-CL')+'</b></div>':'')+(o.tot?'<div><small>Peso total</small><b>'+fmt(o.tot)+'</b></div>':'')+(o.min?'<div><small>Fechas</small><b>'+mes(o.min)+' – '+mes(o.max)+'</b></div>':'')+(o.fs?'<div><small>Formato</small><b>'+esc(o.fs)+'</b></div>':'')+'</div>'+
     '<div class="globos">'+(o.estado?'<span class="est">'+esc(o.estado)+'</span>':'')+(o.prioridad?'<span class="est"><em>Prioridad de rescate</em> '+esc(o.prioridad)+'</span>':'')+
     '<span class="est'+(o.ubicacion?'':' vac')+'"><em>Ubicación física</em> <span>'+(o.ubicacion?esc(o.ubicacion):'—')+'</span></span>'+(o.catalogador?'<span class="est"><em>Catalogado por</em> '+esc(String(o.catalogador).replace(/ · .*$/,''))+'</span>':'')+
-    (ua(o)?'<span class="est"><em>Última actualización</em> '+fechaC(ua(o))+' · '+hace(ua(o))+'</span>':'')+'</div>'+
+    (ua(o)?'<span class="est"><em>Última actualización</em> '+fechaC(ua(o))+' · '+hace(ua(o))+'</span>':'')+'</div>'+'<div id="dOb"></div>'+
     (an?(ESC?'<div class="aviso">Carpeta <b>'+esc(an)+'</b>: <b>'+esc(o.root||o.id)+' / '+esc(c.split('/').join(' / '))+'</b></div>':'<div class="aviso">Buscaste <b>'+esc(an)+'</b>. Está en <b>'+esc(o.root||o.id)+(c?' / '+esc(c.split('/').join(' / ')):' (raíz)')+'</b></div>'):'')+
     ((o.arbol&&o.arbol.length)||o.raiz?'<h2>Carpetas <span><button id="abT">Abrir todo</button><button id="ceT">Cerrar todo</button></span></h2><div class="caja"><table id="arb">'+arbol(o)+'</table></div>':'')+
     ((o.tipos&&o.tipos.length)?'<h2>Material por tipo</h2><div class="caja"><table class="tip">'+o.tipos.slice(0,10).map(function(x){return '<tr><td class="e">.'+esc(x[0])+'</td><td class="g"><i style="width:'+(x[1]/mx*100).toFixed(1)+'%"></i></td><td class="s">'+fmt(x[1])+'</td></tr>'}).join('')+'</table></div>':'')+
     '<a class="btn" href="'+pdf(o.id)+'">Abrir ficha completa (PDF)</a><p class="nota">La ficha PDF se abre con cuenta UDD.</p>'+
     '<p class="pie"><a href="./">Ver todos los discos</a></p>';
-  $('m').innerHTML=h;
+  $('m').innerHTML=h;obrasDeDisco(o.id);
   if($('arb')){visibles();$('arb').addEventListener('click',function(e){var b=e.target.closest('button.tg');if(!b)return;var i=b.closest('tr').dataset.i;ABIERTO[i]=!ABIERTO[i];visibles()});
     $('abT').onclick=function(){document.querySelectorAll('#arb tr[data-i]').forEach(function(r){ABIERTO[r.dataset.i]=true});visibles()};
     $('ceT').onclick=function(){ABIERTO={0:true};visibles()};
@@ -272,8 +282,22 @@ function lista(L,modo){
 /* ---------- v3.0 beta: obras ---------- */
 var OBR=null;
 function obN(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim()}
+async function obCargarPub(){if(!OBR){var d=await json('o/obras.json'),e={e:{}};try{e=await json('o/enlaces.json')}catch(x){}OBR={L:d.obras||[],E:e.e||{}}}return OBR}
+async function obrasDeDisco(id){var el=$('dOb');if(!el)return;try{await obCargarPub()}catch(x){return}
+  var L=[];OBR.L.forEach(function(o){var E=OBR.E[o.id]||[],aqui=E.filter(function(x){return x.d===id});if(!aqui.length)return;
+    var ds={};E.forEach(function(x){ds[x.d]=1});L.push({o:o,m:aqui.some(function(x){return x.m}),solo:Object.keys(ds).length===1})});
+  if(!L.length)return;L.sort(function(a,b){return String(b.o.anio||'').localeCompare(String(a.o.anio||''))||String(a.o.curso||'').localeCompare(String(b.o.curso||''),'es')||String(a.o.titulo).localeCompare(String(b.o.titulo),'es')});
+  function fila(x){var o=x.o;return '<a class="oR" href="./?obra='+encodeURIComponent(o.id)+'"><span class="th"'+(o.f?' style="background-image:url(\'o/f/'+encodeURIComponent(o.id)+'.jpg\')"':'')+'>'+(o.f?'':esc(String(o.titulo).slice(0,1)))+'</span><span class="tx"><b>'+esc(o.titulo)+'</b><small>'+esc([o.anio,o.curso].filter(Boolean).join(' · '))+'</small>'+(x.solo?'<em>Única copia</em>':'')+'</span>'+(x.m?'<span class="tag">Máster</span>':'')+'</a>'}
+  var m={},G=[];L.forEach(function(x){var c=x.o.curso||'Sin curso';if(!m[c]){m[c]={c:c,L:[],a:''};G.push(m[c])}m[c].L.push(x);if(String(x.o.anio||'')>m[c].a)m[c].a=String(x.o.anio||'')});
+  G.sort(function(a,b){return b.a.localeCompare(a.a)||(a.c==='Sin curso')-(b.c==='Sin curso')||a.c.localeCompare(b.c,'es')});
+  var h='<h2>Obras en este disco <span class="cn">'+L.length+'</span></h2><div class="caja oDk">';
+  if(G.length===1)h+=L.length>8?L.slice(0,6).map(fila).join('')+'<button type="button" id="oMas">Ver las '+L.length+' obras</button>':L.map(fila).join('');
+  else{var abre=L.length<=8;G.forEach(function(g,k){h+='<button type="button" class="oG'+(abre?' on':'')+'" data-g="'+k+'"><span>'+esc(g.c)+'</span><i>'+g.L.length+'</i></button><div class="oGL"'+(abre?'':' hidden')+' data-gl="'+k+'">'+g.L.map(fila).join('')+'</div>'})}
+  el.innerHTML=h+'</div>';
+  el.querySelectorAll('.oG').forEach(function(b){b.onclick=function(){b.classList.toggle('on');var g=el.querySelector('[data-gl="'+b.dataset.g+'"]');g.hidden=!g.hidden}});
+  if($('oMas'))$('oMas').onclick=function(){this.outerHTML=L.slice(6).map(fila).join('')}}
 async function obrasPub(id){
-  if(!OBR){var d=await json('o/obras.json'),e={e:{}};try{e=await json('o/enlaces.json')}catch(x){}OBR={L:d.obras||[],E:e.e||{}}}
+  await obCargarPub();
   if(id){var o=OBR.L.filter(function(x){return x.id===id})[0];if(!o)throw new Error('no');return obraFicha(o)}
   obrasLista();
 }
